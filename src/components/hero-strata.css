@@ -1,0 +1,283 @@
+.strata-hero {
+  background: #faf8f5;
+  color: #3c1822;
+  border-bottom: 1px solid #e5dcd7;
+  padding: 128px 0 34px;
+}
+
+.strata-hero__inner {
+  width: min(1280px, calc(100% - 96px));
+  margin: 0 auto;
+}
+
+.strata-hero__composition {
+  display: grid;
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.17fr);
+  align-items: center;
+  gap: 34px;
+  min-height: 510px;
+}
+
+.strata-hero__copy {
+  position: relative;
+  z-index: 1;
+  padding: 12px 0 24px;
+}
+
+.strata-hero__eyebrow {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  color: #785c61;
+}
+
+.strata-hero h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(38px, 3.75vw, 56px);
+  line-height: 1.075;
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  color: #3c1822;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.strata-hero h1 span,
+.strata-hero h1 em {
+  display: block;
+}
+
+.strata-hero h1 em {
+  font-weight: 400;
+  font-style: normal;
+  color: #8b2f41;
+  margin-top: 10px;
+}
+
+.strata-hero__lead {
+  font-size: 15px;
+  line-height: 1.76;
+  color: #5d5052;
+  max-width: 48ch;
+  margin-top: 22px;
+}
+
+.strata-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 26px;
+}
+
+.strata-hero__actions > a,
+.strata-hero__actions button {
+  min-height: 46px;
+  font-size: 12.5px;
+  letter-spacing: 0.015em;
+}
+
+.strata-hero__actions .btn-primary {
+  border-radius: 3px;
+  font-weight: 500;
+  padding: 12px 20px;
+}
+
+.strata-hero__framework {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #3c1822;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #c9b6b6;
+  transition: color 150ms, text-decoration-color 150ms;
+}
+
+.strata-hero__framework:hover {
+  color: #8b2f41;
+  text-decoration-color: #8b2f41;
+}
+
+.strata-hero__actions a:focus-visible {
+  outline: 2px solid #8b2f41;
+  outline-offset: 5px;
+}
+
+.strata-hero__art {
+  min-width: 0;
+}
+
+.strata-hero__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bridge-ledger {
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px solid #e8dfd9;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.bridge-ledger__caption {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #665659;
+  margin: 0;
+}
+
+.bridge-ledger__caption strong {
+  color: #3c1822;
+  font-weight: 600;
+}
+
+.bridge-ledger__hint {
+  color: #8c787b;
+  font-size: 10.5px;
+  margin-left: 6px;
+}
+
+.strata-hero__proof {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #dfd3ce;
+  margin-top: 24px;
+  padding-top: 22px;
+  gap: 32px;
+}
+
+.strata-hero__proof > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.strata-hero__proof dt {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 34px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #3c1822;
+  white-space: nowrap;
+}
+
+.strata-hero__proof dd {
+  color: #6f5f62;
+  font-size: 11.5px;
+  line-height: 1.55;
+  max-width: 22ch;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strata-hero__copy {
+    animation: strata-arrive 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .strata-hero__art {
+    animation: strata-arrive 960ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .strata-hero__actions .btn-primary:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes strata-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 1100px) {
+  .strata-hero {
+    min-height: min(880px, 98svh);
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 1099px) {
+  .strata-hero {
+    padding-top: 112px;
+  }
+  .strata-hero__inner {
+    width: calc(100% - 56px);
+  }
+  .strata-hero__composition {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    min-height: 0;
+  }
+  .strata-hero h1 {
+    font-size: clamp(36px, 5.2vw, 46px);
+  }
+  .strata-hero__proof > div {
+    display: block;
+  }
+  .strata-hero__proof dd {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 767px) {
+  .strata-hero {
+    padding: 104px 0 28px;
+  }
+  .strata-hero__inner {
+    width: calc(100% - 36px);
+  }
+  .strata-hero__copy {
+    padding: 0;
+  }
+  .strata-hero__eyebrow {
+    margin-bottom: 18px;
+    font-size: 9.5px;
+  }
+  .strata-hero h1 {
+    font-size: clamp(32px, 8.8vw, 44px);
+    line-height: 1.09;
+  }
+  .strata-hero h1 em {
+    margin-top: 8px;
+  }
+  .strata-hero__lead {
+    font-size: 14px;
+    line-height: 1.72;
+    margin-top: 18px;
+  }
+  .strata-hero__actions {
+    margin-top: 20px;
+    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .strata-hero__actions > a {
+    justify-content: center;
+  }
+  .strata-hero__proof {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding-top: 18px;
+    margin-top: 18px;
+  }
+  .strata-hero__proof dt {
+    font-size: 26px;
+  }
+  .strata-hero__proof dd {
+    font-size: 10px;
+    line-height: 1.48;
+  }
+}
