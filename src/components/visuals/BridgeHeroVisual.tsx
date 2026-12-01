@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 export interface BridgePillarSpec {
   letter: 'B' | 'R' | 'I' | 'D' | 'G' | 'E';
@@ -231,7 +231,9 @@ const ArchitecturalPerson: React.FC<ArchitecturalPersonProps> = ({
 const BridgeHeroVisual: React.FC = () => {
   const uid = useId().replace(/:/g, '');
   const shouldReduceMotion = useReducedMotion();
-  const [activePillarIdx, setActivePillarIdx] = useState<number | null>(null);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [pinnedIdx, setPinnedIdx] = useState<number | null>(null);
+  const activePillarIdx = hoveredIdx !== null ? hoveredIdx : pinnedIdx;
 
   const vw = 910;
   const vh = 444;
@@ -419,6 +421,7 @@ const BridgeHeroVisual: React.FC = () => {
             return (
               <g key={pier.letter}>
                 <polygon
+                  className="bridge-pier-transition"
                   points={`${xL},${topY} ${xR},${topY} ${xR},${pierBottomY} ${xL},${pierBottomY}`}
                   fill={isActive ? '#FAF0F2' : `url(#${uid}-pier-front)`}
                   stroke={isActive ? '#8B2F41' : '#3C1822'}
@@ -426,6 +429,7 @@ const BridgeHeroVisual: React.FC = () => {
                   strokeOpacity={isActive ? 0.95 : 0.58}
                 />
                 <polygon
+                  className="bridge-pier-transition"
                   points={`${xR},${topY} ${xR + sideW},${topY - 5.5} ${xR + sideW},${
                     pierBottomY - 5.5
                   } ${xR},${pierBottomY}`}
@@ -433,6 +437,7 @@ const BridgeHeroVisual: React.FC = () => {
                   fillOpacity={isActive ? 0.95 : 0.86}
                 />
                 <polygon
+                  className="bridge-pier-transition"
                   points={`${xL - 3},${topY} ${xR + 3},${topY} ${xR + 1.5},${topY + 5.5} ${
                     xL - 1.5
                   },${topY + 5.5}`}
@@ -591,16 +596,23 @@ const BridgeHeroVisual: React.FC = () => {
             strokeWidth="1.65"
           />
 
-          {activePillarIdx !== null && (
-            <line
-              x1={piers[activePillarIdx].fx}
-              y1={piers[activePillarIdx].fy}
-              x2={piers[activePillarIdx].fx + dxDepth}
-              y2={piers[activePillarIdx].fy + dyDepth}
-              stroke="#8B2F41"
-              strokeWidth="2.4"
-            />
-          )}
+          <AnimatePresence>
+            {activePillarIdx !== null && (
+              <motion.line
+                key={`sightline-${activePillarIdx}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                x1={piers[activePillarIdx].fx}
+                y1={piers[activePillarIdx].fy}
+                x2={piers[activePillarIdx].fx + dxDepth}
+                y2={piers[activePillarIdx].fy + dyDepth}
+                stroke="#8B2F41"
+                strokeWidth="2.4"
+              />
+            )}
+          </AnimatePresence>
 
           {/* Mid-span Stratified interlock checkpoint */}
           <g transform={`translate(${midCX}, ${midCY})`}>
@@ -661,6 +673,7 @@ const BridgeHeroVisual: React.FC = () => {
           {piers.map((pier) => (
             <line
               key={`baluster-${pier.letter}`}
+              className="bridge-pier-transition"
               x1={pier.fx}
               y1={pier.fy}
               x2={pier.fx}
@@ -718,8 +731,8 @@ const BridgeHeroVisual: React.FC = () => {
           />
         </g>
 
-        {/* Interactive B · R · I · D · G · E Pier Medallions */}
-        <g>
+        {/* Interactive B · R · I · D · G · E Pier Medallions (contiguous hover band so gliding across piers never flickers) */}
+        <g onMouseLeave={() => setHoveredIdx(null)}>
           <line
             x1={piers[0].fx - 28}
             y1={badgeRowY}
@@ -730,28 +743,28 @@ const BridgeHeroVisual: React.FC = () => {
           />
           {piers.map((pier) => {
             const isActive = activePillarIdx === pier.idx;
+            const zoneHalfW = (0.16 * spanDX) / 2;
             return (
               <g
                 key={`marker-${pier.letter}`}
                 role="button"
                 tabIndex={0}
                 aria-label={`${pier.letter}: ${pier.title}`}
-                onMouseEnter={() => setActivePillarIdx(pier.idx)}
-                onMouseLeave={() => setActivePillarIdx(null)}
-                onFocus={() => setActivePillarIdx(pier.idx)}
-                onBlur={() => setActivePillarIdx(null)}
-                onClick={() =>
-                  setActivePillarIdx((prev) => (prev === pier.idx ? null : pier.idx))
-                }
+                aria-pressed={pinnedIdx === pier.idx}
+                onMouseEnter={() => setHoveredIdx(pier.idx)}
+                onFocus={() => setHoveredIdx(pier.idx)}
+                onBlur={() => setHoveredIdx(null)}
+                onClick={() => setPinnedIdx((prev) => (prev === pier.idx ? null : pier.idx))}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    setActivePillarIdx((prev) => (prev === pier.idx ? null : pier.idx));
+                    setPinnedIdx((prev) => (prev === pier.idx ? null : pier.idx));
                   }
                 }}
                 style={{ cursor: 'pointer', outline: 'none' }}
               >
                 <line
+                  className="bridge-pier-transition"
                   x1={pier.fx}
                   y1={pierBottomY - 12}
                   x2={pier.fx}
@@ -761,6 +774,7 @@ const BridgeHeroVisual: React.FC = () => {
                   strokeDasharray={isActive ? undefined : '2 3'}
                 />
                 <rect
+                  className="bridge-pier-transition"
                   x={pier.fx - 10.5}
                   y={badgeRowY - 10.5}
                   width="21"
@@ -771,6 +785,7 @@ const BridgeHeroVisual: React.FC = () => {
                   strokeWidth="1"
                 />
                 <text
+                  className="bridge-pier-transition"
                   x={pier.fx}
                   y={badgeRowY + 0.5}
                   textAnchor="middle"
@@ -782,11 +797,12 @@ const BridgeHeroVisual: React.FC = () => {
                 >
                   {pier.letter}
                 </text>
+                {/* Contiguous edge-to-edge hit zone across the bridge so gliding B->R->I->D->G->E never flickers */}
                 <rect
-                  x={pier.fx - 26}
-                  y={pier.fy - 24}
-                  width="52"
-                  height={badgeRowY - pier.fy + 38}
+                  x={pier.fx - zoneHalfW}
+                  y={pier.fy - 28}
+                  width={zoneHalfW * 2}
+                  height={badgeRowY - pier.fy + 46}
                   fill="transparent"
                 />
               </g>
@@ -795,24 +811,47 @@ const BridgeHeroVisual: React.FC = () => {
         </g>
       </svg>
 
-      {/* Fixed-height architectural specification rail underneath the span (zero layout shift) */}
+      {/* Locked-height specification rail with calm overlapping crossfade (0.00px layout shift) */}
       <div className="bridge-ledger" aria-live="polite">
-        <p className="bridge-ledger__caption">
-          {activePillar ? (
-            <>
-              <strong>
-                {activePillar.letter} · {activePillar.title}:
-              </strong>{' '}
-              {activePillar.summary}
-            </>
-          ) : (
-            <>
-              <strong>BRIDGE-AI™</strong> · Six governance pillars connecting AI execution to board
-              control
-              <span className="bridge-ledger__hint hidden sm:inline">(hover a pier)</span>
-            </>
-          )}
-        </p>
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={activePillar ? activePillar.letter : 'default'}
+            className="bridge-ledger__slot"
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: 5, filter: 'blur(2px)' }
+            }
+            animate={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0, filter: 'blur(0px)' }
+            }
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: -4, filter: 'blur(2px)' }
+            }
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="bridge-ledger__caption">
+              {activePillar ? (
+                <>
+                  <strong>
+                    {activePillar.letter} · {activePillar.title}:
+                  </strong>{' '}
+                  {activePillar.summary}
+                </>
+              ) : (
+                <>
+                  <strong>BRIDGE-AI™</strong> · Six governance pillars connecting AI execution to
+                  board control
+                  <span className="bridge-ledger__hint hidden sm:inline">(hover a pier)</span>
+                </>
+              )}
+            </p>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );

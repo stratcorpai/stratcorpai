@@ -118,15 +118,32 @@
   overflow: visible;
 }
 
+.bridge-pier-transition {
+  transition:
+    fill 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    fill-opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke-opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke-width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .bridge-ledger {
+  position: relative;
   margin-top: 8px;
-  padding-top: 9px;
   border-top: 1px solid #e8dfd9;
-  min-height: 28px;
+  height: 48px;
+  overflow: hidden;
+}
+
+.bridge-ledger__slot {
+  position: absolute;
+  inset: 0;
+  padding-top: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+  will-change: opacity, transform, filter;
 }
 
 .bridge-ledger__caption {
@@ -134,6 +151,7 @@
   line-height: 1.45;
   color: #665659;
   margin: 0;
+  max-width: 58ch;
 }
 
 .bridge-ledger__caption strong {
@@ -266,6 +284,9 @@
   }
   .strata-hero__actions > a {
     justify-content: center;
+  }
+  .bridge-ledger {
+    height: 54px;
   }
   .strata-hero__proof {
     grid-template-columns: repeat(3, 1fr);
