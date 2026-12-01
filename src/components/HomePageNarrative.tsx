@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button';
 import ContactCTA from '@/components/ContactCTA';
 import Team from '@/components/Team';
 import BridgeDiagram from '@/components/visuals/BridgeDiagram';
+import BridgeHeroVisual from '@/components/visuals/BridgeHeroVisual';
+import './hero-strata.css';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import { siteContent } from '@/content/siteContent';
 import { getBlogPosts, openPDF } from '@/utils/blogUtils';
@@ -18,46 +20,50 @@ const HomePageNarrative = () => {
   return (
     <main>
       {/* ═══ HERO ═══ */}
-      <section className="min-h-[60vh] sm:min-h-[70vh] md:min-h-[80vh] flex flex-col justify-end pt-20 pb-10 sm:pt-24 sm:pb-14 md:pt-32 md:pb-20 border-b border-border bg-muted/30">
-        <div className="container-custom max-w-4xl xl:max-w-5xl 2xl:max-w-7xl">
-          <p className="text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-muted-foreground mb-3 sm:mb-4">
-            Stratified Advisory · Board Advisory
-          </p>
-          <h1 className="font-heading text-[clamp(1.75rem,5.5vw,3.6rem)] leading-[1.1] mb-5 sm:mb-7 text-foreground">
-            <strong className="font-semibold">Most boards have approved AI.</strong>
-            <br />
-            <em className="not-italic font-normal text-muted-foreground">Few have built the controls to manage it.</em>
-          </h1>
-          <p className="text-[0.925rem] sm:text-[1.05rem] md:text-[1.1rem] 2xl:text-[1.25rem] leading-[1.75] text-muted-foreground max-w-2xl xl:max-w-3xl 2xl:max-w-4xl font-normal">
-            We work with boards and PE firms when the AI, cyber, or transformation decision in front of
-            them requires governance architecture, not a strategy presentation. We establish who is
-            accountable, what the decision criteria are, and how the board stays in control as the
-            program runs.
-          </p>
-          <div className="mt-5 sm:mt-7 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-            <ContactCTA variant="board-advisory" customText="Start a discussion" sourceContext="Home Hero CTA" />
-            <Button asChild variant="outline" className="btn-secondary justify-center">
-              <Link to="/framework">View BRIDGE-AI</Link>
-            </Button>
+      <section className="strata-hero" aria-labelledby="home-headline">
+        <div className="strata-hero__inner">
+          <div className="strata-hero__composition">
+            <div className="strata-hero__copy">
+              <p className="strata-hero__eyebrow">Stratified · Board advisory</p>
+              <h1 id="home-headline">
+                <span>Most boards have approved AI.</span>
+                <em>Few have built the controls to manage it.</em>
+              </h1>
+              <p className="strata-hero__lead">
+                We work with boards and PE firms when the AI, cyber, or transformation decision in
+                front of them requires governance architecture, not a strategy presentation.
+                BRIDGE-AI™ establishes who is accountable, what the decision criteria are, and how
+                the board stays in control.
+              </p>
+              <div className="strata-hero__actions">
+                <ContactCTA
+                  variant="board-advisory"
+                  customText="Start a discussion"
+                  sourceContext="Home Hero CTA"
+                />
+                <Link to="/framework" className="strata-hero__framework">
+                  Explore BRIDGE-AI <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="strata-hero__art">
+              <BridgeHeroVisual />
+            </div>
           </div>
+
+          <dl className="strata-hero__proof" aria-label="Advisory experience">
+            {siteContent.boardService.stats.map((stat) => (
+              <div key={stat.value}>
+                <dt>{stat.value}</dt>
+                <dd>{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <div className="container-custom max-w-4xl xl:max-w-5xl 2xl:max-w-7xl">
-        <hr className="border-0 border-t border-border/60 my-6 sm:my-8 md:my-12" />
-
-        {/* ═══ STATS ═══ */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-border/70 rounded-lg overflow-hidden">
-          {siteContent.boardService.stats.map((stat) => (
-            <div key={stat.value} className="bg-background p-5 sm:p-6">
-              <p className="font-heading text-[1.6rem] sm:text-[2rem] leading-none font-normal text-foreground mb-1">{stat.value}</p>
-              <p className="text-[0.75rem] sm:text-[0.8rem] leading-[1.4] text-muted-foreground">{stat.label}</p>
-            </div>
-          ))}
-        </div>
-
-        <hr className="border-0 border-t border-border/60 my-6 sm:my-8 md:my-12" />
-
+      <div className="container-custom max-w-4xl xl:max-w-5xl 2xl:max-w-7xl pt-8 sm:pt-10 md:pt-12">
         {/* ═══ DUAL AUDIENCE ═══ */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border/70 rounded-lg overflow-hidden">
           <section id="investment-thesis" className="bg-background p-5 sm:p-6 md:p-7">
