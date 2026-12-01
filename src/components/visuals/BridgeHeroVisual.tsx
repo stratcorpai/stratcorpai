@@ -226,7 +226,7 @@ const ArchitecturalPerson: React.FC<ArchitecturalPersonProps> = ({
  * THE BRIDGE-AI™ ARCHITECTURAL SPAN ACROSS STRATIFIED CLOUDS
  * Connects the Lower Execution Terrace (left, veiled in operational cloud strata) across the governance gap
  * to the Elevated Board Horizon Terrace (right, in clear upper air), supported by six architectural piers
- * (B · R · I · D · G · E) and locked at mid-span by the Stratified 45° interlocking checkpoint gate.
+ * (B · R · I · D · G · E).
  */
 const BridgeHeroVisual: React.FC = () => {
   const uid = useId().replace(/:/g, '');
@@ -253,10 +253,6 @@ const BridgeHeroVisual: React.FC = () => {
   const spanDY = bridgeY1 - bridgeY0;
 
   const frontPt = (t: number): [number, number] => [bridgeX0 + spanDX * t, bridgeY0 + spanDY * t];
-  const backPt = (t: number): [number, number] => [
-    bridgeX0 + spanDX * t + dxDepth,
-    bridgeY0 + spanDY * t + dyDepth,
-  ];
 
   const pierTs = [0.1, 0.26, 0.42, 0.58, 0.74, 0.9];
   const piers = BRIDGE_PILLARS.map((spec, idx) => {
@@ -265,12 +261,8 @@ const BridgeHeroVisual: React.FC = () => {
     return { ...spec, idx, t, fx, fy };
   });
 
-  const [midFX, midFY] = frontPt(0.5);
-  const [midBX, midBY] = backPt(0.5);
-  const midCX = (midFX + midBX) / 2;
-  const midCY = (midFY + midBY) / 2;
-
   const [walk1FX, walk1FY] = frontPt(0.24);
+  const [walkMidFX, walkMidFY] = frontPt(0.5);
   const [walk2FX, walk2FY] = frontPt(0.76);
 
   const activePillar = activePillarIdx !== null ? BRIDGE_PILLARS[activePillarIdx] : null;
@@ -614,27 +606,6 @@ const BridgeHeroVisual: React.FC = () => {
             )}
           </AnimatePresence>
 
-          {/* Mid-span Stratified interlock checkpoint */}
-          <g transform={`translate(${midCX}, ${midCY})`}>
-            <polygon
-              points="-42,4 -42,-8 -22,-24 18,-24 18,-15 8,-7 -18,-7 -18,4"
-              fill="#3C1822"
-              fillOpacity="0.92"
-            />
-            <polygon
-              points="42,-4 42,8 22,24 -18,24 -18,15 -8,7 18,7 18,-4"
-              fill="#3C1822"
-              fillOpacity="0.92"
-            />
-            <polygon
-              points="-18,2 0,-9 18,2 0,13"
-              fill="#FFFFFF"
-              stroke="#8B2F41"
-              strokeWidth="2.2"
-            />
-            <polygon points="-6,2 0,-2 6,2 0,6" fill="#8B2F41" />
-          </g>
-
           <ArchitecturalPerson
             x={walk1FX + dxDepth * 0.42}
             y={walk1FY + dyDepth * 0.42}
@@ -644,10 +615,10 @@ const BridgeHeroVisual: React.FC = () => {
             trouser="#3C1822"
           />
           <ArchitecturalPerson
-            x={midFX + dxDepth * 0.34 - 30}
-            y={midFY + dyDepth * 0.34 + 8}
+            x={walkMidFX + dxDepth * 0.44}
+            y={walkMidFY + dyDepth * 0.44}
             scale={figScale}
-            pose="inspect-right"
+            pose="walk-right"
             coat="#8B2F41"
             trouser="#EFE7EA"
           />
